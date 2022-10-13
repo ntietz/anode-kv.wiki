@@ -22,9 +22,9 @@ component "Connection Worker" as ConnWorker {
 
 component "Storage Engine" {
     component "Storage Queue" {
-        json Data {
+        json "Storage Queue Items" as SQI {
             "request": "StorageCommand",
-            "return": "Queue<Option<Value>>"
+            "return": "OneshotQueue<Result<Option<Value>>>"
         }
     }
 
@@ -33,7 +33,12 @@ component "Storage Engine" {
 }
 
 component "Transaction Engine" as Transactions {
-    component "Write Queue" as TransactionWriteQueue
+    component "Transaction Queue" as TransactionWriteQueue {
+        json "Transaction Queue Items" as TQI {
+            "request": "StorageCommand",
+            "return": "OneshotQueue<Result<>>"
+        }
+    }
     frame Workers {
         component "Compaction"
         component "Write-ahead"
